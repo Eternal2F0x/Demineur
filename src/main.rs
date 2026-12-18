@@ -12,6 +12,10 @@ use crossterm::{
     terminal::{disable_raw_mode, enable_raw_mode, Clear, ClearType},
 };
 
+use std::io::{stdout, Write};
+
+use crate::data::GameState::InProgress;
+
 fn main() -> std::io::Result<()> {
     let grille = vec![vec![Cell::new(); GRID_WIDTH]; GRID_HEIGHT];
 
@@ -21,7 +25,7 @@ fn main() -> std::io::Result<()> {
         cells: grille,
     };  
 
-    let jeu = Game {
+    let mut jeu = Game {
         board: plateau,
         state: GameState::NotStarted,
     };
@@ -29,17 +33,23 @@ fn main() -> std::io::Result<()> {
     let mut cursor_x = 0;
     let mut cursor_y = 0;
 
-    enable_raw_mode();
+    enable_raw_mode()?;
+
+    jeu.state = GameState::InProgress;
 
     loop {
-        execute!(std::io::stdout(), Clear(ClearType::All), cursor::MoveTo(0, 0))?;
-        afficher_plateau(&jeu.board, cursor_x, cursor_y);
+        execute!(std::io::stdout(), Clear(ClearType::All), cursor::MoveTo(0, 1))?;
         
+        afficher_plateau(&jeu.board, cursor_x, cursor_y);
+        println!("Flèches pour bouger, 'q' pour quitter, SPACE pour découvrir une case, 'f' pour poser un drapeau\r\n");
+
+        stdout().flush()?;
+
         if let Event::Key(key_event) = event::read()? {
             match key_event.code {
                 KeyCode::Up => {
                     // Évite de descendre sous 0
-                    if cursor_y - 1 > 0 {
+                    if cursor_y > 0 {
                         cursor_y -= 1;
                     }
                 }
@@ -59,15 +69,20 @@ fn main() -> std::io::Result<()> {
                         cursor_x += 1;
                     }
                 }
+                KeyCode::Char('f') => {
+                    jeu.board.cells[cursor_y][cursor_x].flag();
+                }
+                KeyCode::Char(' ') => {
+                    jeu.board.cells[cursor_y][cursor_x].reveal();
+                }
                 KeyCode::Char('q') => {
                     break;
                 }
                 _ => {}
             }
         }
-        println!("Flèches pour bouger, 'q' pour quitter\r\n");
     }
 
-    disable_raw_mode();
+    disable_raw_mode()?;
     Ok(())
 }

@@ -25,4 +25,17 @@ impl Cell {
     pub fn set_adjacent_mines(&mut self, count: u8) {
         self.adjacent_mines = count;
     }
+
+    pub fn is_flagged(&self) -> bool {
+        return self.is_flagged
+    }
+
+    pub fn is_revealed(&self) -> bool {
+        return self.is_revealed
+    }
+
+    pub fn is_bombed(&self) -> bool {
+        return self.is_mine
+    }
+
 }
