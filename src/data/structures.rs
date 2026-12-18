@@ -1,4 +1,4 @@
-use super::game_state::GameState;
+use self::game_state::*;
 
 pub struct Game {
     board: Board,
