@@ -1,5 +1,7 @@
+use crate::data::Cell;
+
 impl Cell {
-    fn new () -> Self {
+    pub fn new () -> Self {
         Cell {
             is_mine: false,
             is_revealed: false,
@@ -8,19 +10,19 @@ impl Cell {
         }
     }
 
-    fn reveal() {
-        is_revealed = true;
+    pub fn reveal(&mut self) {
+        self.is_revealed = true;
     }
 
-    fn flag() {
-        is_flagged = true;
+    pub fn flag(&mut self) {
+        self.is_flagged = true;
     }
 
-    fn mine() {
-        is_mine = true;
+    pub fn mine(&mut self) {
+        self.is_mine = true;
     }
 
-    fn set_adjacent_mines(count: u8) {
-        adjacent_mines = count;
+    pub fn set_adjacent_mines(&mut self, count: u8) {
+        self.adjacent_mines = count;
     }
 }
