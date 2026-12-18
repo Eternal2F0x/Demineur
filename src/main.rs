@@ -33,14 +33,15 @@ fn main() -> std::io::Result<()> {
 
     loop {
         execute!(std::io::stdout(), Clear(ClearType::All), cursor::MoveTo(0, 0))?;
-        println!("Bienvenue dans le Demineur ! (Flèches pour bouger, 'q' pour quitter)\r\n");
         afficher_plateau(&jeu.board, cursor_x, cursor_y);
         
         if let Event::Key(key_event) = event::read()? {
             match key_event.code {
                 KeyCode::Up => {
                     // Évite de descendre sous 0
-                    cursor_y = cursor_y.saturating_sub(1);
+                    if cursor_y - 1 > 0 {
+                        cursor_y -= 1;
+                    }
                 }
                 KeyCode::Down => {
                     // Évite de dépasser la hauteur de la grille
@@ -49,7 +50,9 @@ fn main() -> std::io::Result<()> {
                     }
                 }
                 KeyCode::Left => {
-                    cursor_x = cursor_x.saturating_sub(1);
+                    if cursor_x > 0 {
+                        cursor_x -= 1;
+                    }
                 }
                 KeyCode::Right => {
                     if cursor_x + 1 < jeu.board.width {
@@ -62,6 +65,7 @@ fn main() -> std::io::Result<()> {
                 _ => {}
             }
         }
+        println!("Flèches pour bouger, 'q' pour quitter\r\n");
     }
 
     disable_raw_mode();
