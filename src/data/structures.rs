@@ -1,4 +1,5 @@
 use super::game_state::*;
+use super::constant::*;
 pub struct Game {
     pub board: Board,
     pub state: GameState,

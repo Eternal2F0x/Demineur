@@ -1,28 +1,34 @@
 use crate::data::*;
 
-pub fn afficher_plateau(grille: &Vec<Vec<Cell>>) {
+pub fn afficher_plateau(board: &Board, userX: usize, userY: usize) {
+
+
     // Première ligne : numéros de colonnes
     print!("   |");
-    for x in 0..GRID_WIDTH {
+    for x in 0..board.width {
         print!("{:2} |", x);
     }
 
-    println!();
+    print!("\r\n");
 
     // Corps du plateau : chaque ligne avec numéro de ligne et symbole
-    for y in 0..GRID_HEIGHT {
+    for y in 0..board.height {
         print!("{:2} |", y);
-        for x in 0..GRID_WIDTH {
-            let cell = grille[y][x];
+        for x in 0..board.width {
+            let cell = &board.cells[y][x];
             let symbole = symbole_cellule(cell);
-            print!(" {}  ", symbole);
+            if userX == x && userY == y {
+                print!("[{}] ", symbole);
+            } else {
+                print!(" {}  ", symbole);
+            }
         }
-        println!();
+        print!("\r\n");
     }
 }
 
 // Symbole à afficher pour une cellule donnée
-fn symbole_cellule(cell: Cell) -> char {
+fn symbole_cellule(cell: &Cell) -> char {
     if cell.is_revealed {
         if cell.is_mine {
             SYMBOL_MINE
