@@ -1,13 +1,13 @@
 use self::game_state::*;
-
+use self::constant::*;
 pub struct Game {
     board: Board,
     state: GameState,
 }
 
 pub struct Board {
-    width: usize,
-    height: usize,
+    width: constant::GRID_WIDTH,
+    height: constant::GRID_HEIGHT,
     cells: Vec<Vec<Cell>>,
 }
 
